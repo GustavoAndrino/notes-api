@@ -3,7 +3,7 @@ package com.gustavo.notesapi.model;
 import java.time.Instant;
 
 public class Note {
-    private long id;
+    private Long id;
     private String title;
     private String content;
     private Instant createdAt;
@@ -19,7 +19,7 @@ public class Note {
         this.archived = false;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -41,6 +41,10 @@ public class Note {
 
     public boolean isArchived(){
         return archived;
+    }
+
+    public void setId(Long id){
+        this.id = id;
     }
 
     public void setTitle(String title) {

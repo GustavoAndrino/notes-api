@@ -51,5 +51,4 @@ public class NoteController {
         noteService.delete(id);
     }
 
-
 }

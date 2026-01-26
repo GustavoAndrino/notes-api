@@ -3,6 +3,7 @@ package com.gustavo.notesapi.service;
 import com.gustavo.notesapi.dto.CreateNoteRequest;
 import com.gustavo.notesapi.dto.NoteResponse;
 import com.gustavo.notesapi.dto.UpdateNoteRequest;
+import com.gustavo.notesapi.exception.NoteNotFoundException;
 import com.gustavo.notesapi.model.Note;
 import com.gustavo.notesapi.repository.NoteRepository;
 
@@ -38,7 +39,7 @@ public class NoteService {
 
     public NoteResponse getById(Long id){
         Note note = noteRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Note not: " + id));
+                .orElseThrow(() -> new NoteNotFoundException(id));
 
         return NoteResponse.from(note);
     }
@@ -51,7 +52,7 @@ public class NoteService {
 
     public NoteResponse update(long id, UpdateNoteRequest request) {
         Note note = noteRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Note not found: " + id));
+                .orElseThrow(() -> new NoteNotFoundException(id));
 
         note.setTitle(request.title());
         note.setContent(request.content());
@@ -65,7 +66,7 @@ public class NoteService {
     public void delete(long id) {
         boolean deleted = noteRepository.deleteById(id);
         if (!deleted) {
-            throw new IllegalArgumentException("Note not found: " + id);
+            throw new NoteNotFoundException(id);
         }
     }
 }

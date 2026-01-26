@@ -6,10 +6,12 @@ import com.gustavo.notesapi.dto.UpdateNoteRequest;
 import com.gustavo.notesapi.exception.NoteNotFoundException;
 import com.gustavo.notesapi.model.Note;
 import com.gustavo.notesapi.repository.NoteRepository;
+import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
 
+@Service
 public class NoteService {
 
     private final NoteRepository noteRepository;

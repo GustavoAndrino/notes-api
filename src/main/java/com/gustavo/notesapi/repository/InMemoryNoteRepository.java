@@ -31,6 +31,10 @@ public class InMemoryNoteRepository implements NoteRepository {
 
     @Override
     public List<Note> findAll() {
+
+        if(store.isEmpty()){
+            return List.of();
+        }
         return store.values().stream()
                 .sorted(Comparator.comparing(Note::getId)).
                 toList();

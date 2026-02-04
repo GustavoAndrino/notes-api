@@ -1,3 +1,5 @@
 spring:
-  autoconfigure:
-    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  security:
+    user:
+      name: disabled
+      password: disabled

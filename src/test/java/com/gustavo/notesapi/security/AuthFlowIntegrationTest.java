@@ -10,6 +10,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+
+import java.time.Duration;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -19,6 +22,7 @@ class AuthFlowIntegrationTest {
 
     @Autowired MockMvc mockMvc;
     ObjectMapper objectMapper = new ObjectMapper();
+    @Autowired JwtService jwtService;
 
 
     @Test
@@ -68,4 +72,28 @@ class AuthFlowIntegrationTest {
         // optionally assert response shape:
         // .andExpect(content().json("[]"));
     }
+
+    @Test
+    void getNotes_withoutToken_returns401() throws Exception {
+        mockMvc.perform(get("/api/notes"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void getNotes_withInvalidToken_returns401() throws Exception {
+        mockMvc.perform(get("/api/notes")
+                        .header("Authorization", "Bearer not-a-real-token"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void getNotes_withExpiredToken_returns401() throws Exception {
+        String expiredToken = jwtService.generateTestToken("testuser", Duration.ofMillis(-1));
+
+        mockMvc.perform(get("/api/notes")
+                        .header("Authorization", "Bearer " + expiredToken))
+                .andExpect(status().isUnauthorized());
+    }
+
+
 }

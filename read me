@@ -1,0 +1,41 @@
+# Notes API (in-memory) — “Let’s Remember” Project
+
+A small Spring Boot API built as a practice project to revisit core backend concepts:
+- REST endpoints
+- validation + exception handling
+- JWT authentication (stateless)
+- protected routes
+- unit + integration testing
+
+> Storage is **in-memory** using a `Map`, so all notes reset when the app stops.
+
+---
+
+## Features
+
+- Register / login (JWT)
+- Protected `/api/notes/**` endpoints
+- Stateless security (no sessions)
+- Tests for service logic + auth flow
+
+---
+
+## Ownership / Multi-user scoping (intentionally deferred)
+
+A natural next step would be enforcing **ownership** so each authenticated user can only access their own notes. In practice, that means scoping every notes operation by the authenticated principal (e.g., `auth.getName()`), such as:
+
+- `Map<username, Map<noteId, Note>>` (automatic per-user scoping), or
+- `Map<noteId, Note>` + `note.ownerUsername` checks on every read/update/delete.
+
+I purposely **did not implement ownership here** to keep the codebase small and focused on the auth flow + test coverage.  
+Ownership will be implemented in the next project (a full version with persistence, richer domain rules, and stronger production-like setup).
+
+➡️ If you’re interested in the “real” version of this idea, check out the next project where ownership + persistence are core features.
+
+---
+
+## Run locally
+
+```bash
+./mvnw spring-boot:run
+
